@@ -1,9 +1,8 @@
 autorel-improvements
 ====================
 
--
 
-#Web-interface
+## Web-interface
 
 The GSoC development period yielded a set of independent modules that can be use in cohesion to carry out the release generation process. We have the following modules that are thoroughy tested:
 
@@ -23,7 +22,7 @@ Currently the autorel does **not** support carrying out operations **individuall
 
 The above interface gives us more freedom to use individual parts of autorel as many times as we like using the configs we want (branch, dockerfile, changelog_templates etc.) and provide some manual input and making the process a semi-automatic one.
 
-#Pipelining
+## Pipelining
 
 More on the same lines as mentioned above, make use of independent modules. How it would be benefitial:
 
