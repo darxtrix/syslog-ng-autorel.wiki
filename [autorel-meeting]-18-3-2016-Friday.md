@@ -1,4 +1,8 @@
-1) Categorization of all operations , main commands such as build, generate_changelog etc.
+0) Small modifications (refactor):
+   - 1 unified configuration file with multiple sections (per module) [.ini, .yaml, Python dict, whatever]
+     - only for persistent options (e.g., API keys, changelog format template), 'not-so-persistent' options can be specified as a command line flag
+   - templatable changelog generation
+1) Categorization of all operations, main commands such as build, generate_changelog etc.
 
 2) Concept of sub commands under the main commands such as build using docker in the build section 
 
