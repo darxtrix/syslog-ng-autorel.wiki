@@ -9,7 +9,29 @@ Full & simplified pipeline
 
 Consider the current (full) pipeline:
 ```
-ASCII flowch 1.
+ +-----+    +----------+    +------------------+    +---------------------+
+ |setup+---->clone repo+---->generate changelog+---->create release branch|
+ +-----+    +----------+    +------------------+    +---------+-----------+
+                                                              |
+        +-----------------------------------------------------+
+        v
+ +------+-----+    +-------------------------+    +---------------+
+ |bump version+---->generate debian changelog+---->add release tag|
+ +------------+    +-------------------------+    +-------+-------+
+                                                          |
+        +-------------------------------------------------+
+        v
+ +------+-------+    +--------------------+    +-------------+
+ |build source, +---->create debian source+---->upload to OBS|
+ |create tarball|    +--------------------+    +-------------+
+ +----+---------+
+      |
+      |
+      |
+ +----v----+    +--------------------+        +----------------+
+ |create PR+---->create release draft+-------->announce release|
+ +---------+    +--------------------+        +----------------+
+
 ```
 
 From the user's perspective, this would be too much, so a simplified version can be implemented ([e.g. with the facade pattern](https://en.wikipedia.org/wiki/Facade_pattern)).
