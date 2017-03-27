@@ -105,6 +105,7 @@ Default: run the entire pipeline
 $ autorel clone-repo --help
 
 Options:
+  --to=<path>
 ```
 
 ```
