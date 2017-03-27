@@ -126,9 +126,9 @@ $ autorel build --help
 
 Subcommands:
   all
-  test-release - builds and runs "make check && make functest"
+  test - builds and runs "make check && make functest"
   create-tarball - builds and creates source tarball
-  create-debian-source-pkg - builds and creates debian source package
+  create-debian-srcpkg - builds and creates debian source package
 
 Default: all
 ```
