@@ -31,7 +31,7 @@ It can be a good idea to separate `autorel` commands into 2 groups: remote and l
 
 **Local** ones can be run and interrupted multiple times without serious consequences.
 
-Running commands from the **remote** group multiple times on the same release can be dangerous, so the user should be asked for confirmation (e.g., `--force`).
+Running commands from the **remote** group multiple times on the same release can be dangerous, so the user should be asked for confirmation (e.g., `--force`). *(--> [command history](https://github.com/black-perl/syslog-ng-autorel/wiki/%5Bautorel-meeting%5D-18-3-2016-Friday))*
 
 ### Commands & options
 
