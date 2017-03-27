@@ -19,7 +19,7 @@ Simplified pipeline:
 ASCII flowch 2.
 ```
 
-The simplified pattern could be the basis of the new autorel command line interface.
+The simplified pipeline could be the basis of the new autorel command line interface.
 
 
 
