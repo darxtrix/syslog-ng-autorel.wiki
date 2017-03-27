@@ -51,14 +51,14 @@ Commands:
 
   Remote commands:
     tag-release
-    release - uploads sources to OBS, sends a pull request to origin, uploads release draft (you can also choose just one) e.g., `autorel release --obs-only`, `--pr-only`, `--release-draft-only`
+    release - uploads sources to OBS, sends a pull request to origin, uploads release draft (you can also choose just one) e.g., `autorel release upload-obs`, `autorel release create-pr`, `autorel release upload-draft`
     announce - generates and sends an announcement email about the release
 ```
 
 
 Open questions:
 - The debian changelog generation. Can be placed to the changelog or the version-bump section?!
-- Maybe this is overcomplicated and we can come up with less but more generic subcommands.
+- Maybe this is overcomplicated and we can come up with less but more generic commands.
 - The release command can be cut into three parts (OBS (and its subcommands), GitHub PR and GitHub release draft creation)
 
 
