@@ -51,7 +51,8 @@ Commands:
 
   Remote commands:
     tag-release
-    release - uploads sources to OBS, sends a pull request to origin, uploads release draft (you can also choost just one) e.g., `autorel release --obs-only`, `--pr-only`, `--release-draft-only`
+    release - uploads sources to OBS, sends a pull request to origin, uploads release draft (you can also choose just one) e.g., `autorel release --obs-only`, `--pr-only`, `--release-draft-only`
+    announce - generates and sends an announcement email about the release
 ```
 
 
