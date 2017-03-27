@@ -97,7 +97,10 @@ Commands:
     tag-release
     release - uploads sources to OBS, sends a pull request to origin, uploads release draft
     announce - generates and sends an announcement email about the release
+
+Default: run the entire pipeline
 ```
+
 ```
 $ autorel clone-repo --help
 
@@ -122,6 +125,12 @@ Options:
 $ autorel build --help
 
 Subcommands:
+  all
+  test-release - builds and runs "make check && make functest"
+  create-tarball - builds and creates source tarball
+  create-debian-source-pkg - builds and creates debian source package
+
+Default: all
 ```
 
 ```
