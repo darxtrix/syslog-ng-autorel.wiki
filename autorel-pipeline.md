@@ -38,7 +38,29 @@ From the user's perspective, this would be too much, so a simplified version can
 
 Simplified pipeline:
 ```
-ASCII flowch 2.
++----------+    +------------------+
+|clone repo+---->generate changelog|
++----------+    +-------+----------+
+                        |
+       +----------------+
+       v
++------+-----+                                   +---------------+
+|bump version+----------------------------------->add release tag|
++------------+                                   +-------+-------+
+                                                         |
+       +-------------------------------------------------+
+       v
++------+-------+                              +-------------+
+|build source, +------------------------------>upload to OBS|
+|create tarball|                              +-------------+
++----+---------+
+     |
+     |
+     |
++----+---------------------+                 +----------------+
+|    release on GitHub     +----------------->announce release|
++--------------------------+                 +----------------+
+
 ```
 
 The simplified pipeline could be the basis of the new autorel command line interface.
