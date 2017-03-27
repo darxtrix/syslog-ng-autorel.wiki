@@ -31,7 +31,7 @@ It can be a good idea to separate `autorel` commands into 2 groups: remote and l
 
 **Local** ones can be run and interrupted multiple times without serious consequences.
 
-Running commands from the **remote** group multiple times on the same release can be dangerous, so the user should be asked for confirmation.
+Running commands from the **remote** group multiple times on the same release can be dangerous, so the user should be asked for confirmation (e.g., `--force`).
 
 ### Commands & options
 
@@ -51,12 +51,61 @@ Commands:
 
   Remote commands:
     tag-release
-    release - uploads sources to OBS, sends a pull request to origin, uploads release draft (you can also choose just one) e.g., `autorel release upload-obs`, `autorel release create-pr`, `autorel release upload-draft`
+    release - uploads sources to OBS, sends a pull request to origin, uploads release draft
     announce - generates and sends an announcement email about the release
 ```
+```
+$ autorel clone-repo --help
 
+Options:
+```
 
-Open questions:
+```
+$ autorel generate-changelog --help
+
+Options:
+```
+
+```
+$ autorel bump-version --help
+
+Options:
+  --version-only
+  --debian-changelog-only
+```
+
+```
+$ autorel build --help
+
+Subcommands:
+```
+
+```
+$ autorel tag-release --help
+
+Options:
+  --force
+```
+
+```
+$ autorel release --help
+
+Subcommands:
+  all
+  upload-obs
+  create-pr
+  upload-release-draft
+
+Default: all
+```
+
+```
+$ autorel announce --help
+
+Subcommands:
+```
+
+#### Open questions
 - The debian changelog generation. Can be placed to the changelog or the version-bump section?!
 - Maybe this is overcomplicated and we can come up with less but more generic commands.
 
