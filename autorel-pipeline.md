@@ -1,0 +1,63 @@
+autorel pipeline
+================
+
+Currently, `autorel` has a fixed pipeline, which doesn't allow human intervention between steps. In case of failure, it can be also helpful if `autorel` would be able to continue from the last (or a manually entered) step.
+
+
+Full & simplified pipeline
+--------------------------
+
+Consider the current (full) pipeline:
+```
+ASCII flowch 1.
+```
+
+From the user's perspective, this would be too much, so a simplified version can be implemented ([e.g. with the facade pattern](https://en.wikipedia.org/wiki/Facade_pattern)).
+
+Simplified pipeline:
+```
+ASCII flowch 2.
+```
+
+The simplified pattern could be the basis of the new autorel command line interface.
+
+
+
+
+Command line interface
+----------------------
+
+It can be a good idea to separate `autorel` commands into 2 groups: remote and local commands.
+
+**Local** ones can be run and interrupted multiple times without serious consequences.
+
+Running commands from the **remote** group multiple times on the same release can be dangerous, so the user should be asked for confirmation.
+
+### Commands & options
+
+> Note: The names are not the best, these are just the first thoughts of mine.
+
+```sh
+$ autorel --help
+
+...
+
+Commands:
+  Local commands:
+    clone-repo - clones the specified repository into `--to="path"` or to a temp directory (default)
+    generate-changelog - generates changelog based on template (from a template file or from config)
+    bump-version - bumps version files (balabit/syslog-ng@59aa4e5)
+    build - builds the source in docker, outputs: source tarball and/or debian source
+
+  Remote commands:
+    tag-release
+    release - uploads sources to OBS, sends a pull request to origin, uploads release draft (you can also choost just one) e.g., `autorel release --obs-only`, `--pr-only`, `--release-draft-only`
+```
+
+
+Open questions:
+- The debian changelog generation. Can be placed to the changelog or the version-bump section?!
+- Maybe this is overcomplicated and we can come up with less but more generic subcommands.
+- The release command can be cut into three parts (OBS (and its subcommands), GitHub PR and GitHub release draft creation)
+
+
