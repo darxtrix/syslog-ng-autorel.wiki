@@ -59,6 +59,4 @@ Commands:
 Open questions:
 - The debian changelog generation. Can be placed to the changelog or the version-bump section?!
 - Maybe this is overcomplicated and we can come up with less but more generic commands.
-- The release command can be cut into three parts (OBS (and its subcommands), GitHub PR and GitHub release draft creation)
-
 
