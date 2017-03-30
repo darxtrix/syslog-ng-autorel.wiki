@@ -161,3 +161,25 @@ Subcommands:
 
 #### Open questions
 - The debian changelog generation. Can be placed to the changelog or the version-bump section?!
+
+#### Other questions
+1) What happens if the build fails ? Because we have left with the tags, release branch created and version bumped for the files.
+
+After fixing the build issue, the appropriate **remote** command can be executed again with the --force option.
+This will force-push the branch and the git tag (without the --force options, the command should fail due to the existing remote branch/tag).
+
+Local commands can be executed multiple times (without --force), for example, you can run `autorel bump-version` 2 times. Since it is a local change, it is the user's responsibility to use it properly.
+
+2) It would be great if you can explain how you clubbed different blocks together using the facade pattern
+
+You are already doing this in `syslogng_release.py`.
+
+3) Cannot find the create-release-branch subcommand, You have kept the tag-release command branch separate one.. can they be clubbed under release command ?
+
+You're right. I would introduce two additional `release` subcommands:
+- `push-release-branch` (you can create a local release branch before the version-bump, but pushing the branch to GitHub should be a separate step)
+- `create-tag`
+
+4) All subcommands and commands should be independent of each other, as we discussed other day. Eg. You have not invoked autorel build create-tarball to generate a tarball and directly invoking autorel build create-debian-srcpkg. I remember that tarball should be priorly generated for generating a debian source package(not sure) .. so how do we handle it .. I proposed using the last generated source tarball ..the history thing. We can discuss on it
+
+Yeah, the tool should have a "state" (history?), so you can invoke `create-debian-srcpkg` on the previously created source tarball. If the source tarball can not be found, you can print an error message (or run the dependent command?)
