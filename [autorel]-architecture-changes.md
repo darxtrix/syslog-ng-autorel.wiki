@@ -1,4 +1,6 @@
-Users can register new `commands` and `subcommands` by specifying the following section in `autorel.yaml` file. For eg. if someone wants to add a subcommand `obs_upload` under `release` section:
+I am thinking to abstract out some of the extra features required for syslog-ng specifically. For eg. *obs_upload*, *debian source package* generation etc . Bare minimal `autorel` will have the functionality to clone, build on user provided instructions, run tests, create release etc.
+
+We will provide users extra flexibility to add required commands for particular use cases. Users can register new `commands` and `subcommands` by specifying the following section in a `autorel.yaml` file i.e will the global configuration file. For eg. if someone wants to add a subcommand `obs_upload` under `release` section:
 
 ```yaml
 release:
