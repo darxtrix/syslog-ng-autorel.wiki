@@ -121,3 +121,5 @@ test:
 release:
   # on similar lines 
 ```
+
+This will remove the need of `hardcoding` a lot of stuff that we are doing like the `source tarball` & 'debian source package` generation here: https://github.com/black-perl/syslog-ng-autorel/blob/test/autorel/build_helpers/utils.py#L49 & https://github.com/black-perl/syslog-ng-autorel/blob/test/autorel/build_helpers/utils.py#L71 respectively and give us more flexibility, cleaner implementation.
