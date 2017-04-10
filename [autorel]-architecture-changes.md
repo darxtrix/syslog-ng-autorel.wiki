@@ -47,7 +47,7 @@ release:
 
 ```
 
-The autorel.yaml file will look like this
+The `autorel.yaml` file will look like this
 ```yaml
 setup:
   # Put all the global settings here 
