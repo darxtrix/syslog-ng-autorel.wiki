@@ -74,14 +74,14 @@ Version is bumped in those files for the given branch. The files which are chang
 
 
 # $ autorel build
-This will also be an user configured command. It has two purposes. 1) Build the repo according to provided steps 2) Build all the other artifacts for eg. `debian-package`, `docs`, `gh-pages sites` etc. User will be providing scripts under `autorel_handlers` section for handling the different builds. autorel will just act as an executer for the build scripts. Apart from that autorel will provide support for running build scripts in clean environment like docker and exporting build artifacts from the container in the `./autorel` i.e in the user space. It will keep the current directory clean and users need not worry about docker commands. The build artifacts will be present at `.autorel/<run_hash>/dist`. Apart from that autorel should check if the commands are successful or not by checking `$?` and provide the `container id` or `build.logs` that will help in debugging. The user should give the name/regex expression files which he/she wants to be taken as a build artifacts.
+This will also be an user configured command. It has two purposes. 1) Build the repo according to provided steps 2) Build all the other artifacts for eg. `debian-package`, `docs`, `gh-pages sites` etc. User will be providing scripts under `autorel_handlers` section for handling the different builds commands. autorel will just act as an executer for the build scripts. Apart from that autorel will provide support for running build scripts in clean environment like docker and exporting build artifacts from the container in the `./autorel` i.e in the user space. It will keep the current directory clean and users need not worry about docker commands. The build artifacts will be present at `.autorel/<run_hash>/dist/` location. Apart from that autorel should check if the commands are successful or not by checking `$?` and provide the `container id` or `build.logs` that will help in debugging. The user should provide the search path of generated artifacts by in the form of a regex expression so that those files which user wants can be imported out.
 
 ## Subcommands
 - `test` ( build, deploy and test )
 - `create-tarball` 
 - `create-debian-srcpkg`
 - `all` 
-(autorel will provide functionality of chaining commands under a section, just like `make` command ..by providing a `cmds` section in the `autorel.yaml` file where you will be invoking your handler scripts that are registered under `autorel_handlers` section)
+(autorel will provide functionality of chaining commands under a section, just like `make` command)
 
 
 ## Commandline arguments
@@ -89,7 +89,7 @@ This will also be an user configured command. It has two purposes. 1) Build the 
 - `output-dir` (to export any generated build artifacts, anyways they will be present in the `.autorel` folder)
 
 ## Output
-Build artifacts generated list will be output to the console. Pass/Fail status code for the job.
+Build artifacts generated list will be output to the console and the location where they are copied will also be shown. Pass/Fail status code for the job.
 
 
 
