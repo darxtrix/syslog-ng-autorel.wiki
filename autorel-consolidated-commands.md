@@ -34,14 +34,13 @@ For the `register-template` command we will have the following commandline optio
 `changelog.md` file at `.autorel/<run_hash>/changelog`
 
 # $autorel create-release-branch `(local or remote)`
-This will create a release branch(local or remote depending upon user). User can provide a `--push` to write the branch at remote.
+This will create a release branch(local or remote depending upon user). User can provide a `--push` to write the branch at remote and `--force` to do a force push.
 
 ## Commandline arguments
-- branch_name ( autorel will choose generate one automatically if not provided )
-- source branch ( branch from which release branch is to be created, in actual we will be releasing this branch only, if not specified it will use the current branch to be the release branch )
-- --push 
-
-
+- `branch_name` ( autorel will choose generate one automatically if not provided )
+- `source branch` ( branch from which release branch is to be created, in actual we will be releasing this branch only, if not specified it will use the current branch to be the release branch )
+- `--push` 
+- `--force-push` ( disabled by default )
 
 # $ autorel bump
 This command will bump the versions in the files of the repo. Sometimes, version bumping in the distribution files is also required for eg. the debian files. For covering up those custom cases, we need **custom subcommands** under the **bump** section. Users should have freedom to register new subcommands under bump section that change files according to their needs. User provided scripts in the `autorel_handlers` folder will be used to bump the version of the files. Basically, each **registered subcommand** will be running a *script* (shell/python/node) with some command line arguments that can be registered **dynamically** by providing in the `autorel.yaml` file under the `bump` section along with the `command` to be invoked for this custom subcommand.
@@ -99,8 +98,52 @@ This will create a release branch(local or remote depending upon user). User can
 - `branch-name` ( the release branch to be tagged, if not provided it will use the current branch )
 - `tag` ( the tag to be used to tag the commit on the provided branch, by default it will use **minor release** i.e `0.2.1` to `0.2.2`  )
 - `release` ( using the principles of **semantic release** it will create tag, values: **--minor**, **--major** etc.)
-- `push` (will push the last tag, in case of pipelining(when autorel is asked to execute in sequence) it will use the last created tag if any)
-- ``force-push` ( will force-push if required, by default it will have value `false`)
+- `--push` (will push the last tag, in case of pipelining(when autorel is asked to execute in sequence) it will use the last created tag if any)
+- `--force-push` ( will force-push if required, by default it will have value `false`)
+
+## Output
+The commit that is tagged and the tag created will be shown. Along with, whether it is pushed or not will be shown.
+
+
+## $ autorel release
+
+This will do the final work. This command will have sub-commands providing the following functionalities:
+
+1) Creating a PR with the **created release branch** to the branch we are releasing. 
+2) Uploading a release draft by using a provided `tag`, `changelog` & `release-assets`
+3) Uploading distribution artifacts to right place, for eg. `uploadig to obs`, `publishing to npm`, `pushing to github pages`. This will again be controlled by user by providing scripts in `autorel_handlers` section.
+
+## Subcommands
+- `create-release-draft`
+- `create-pr`
+- custom commands such as `obs-upload` or `npm-publish`
+
+## Commandline arguments
+For `create-release-draft`: 
+- `tag` ( which release tag we are creating release for )
+- `changelog` ( will be taken from `./autorel/<run-sha>/changelog`
+- `release-artifacts` ( An array of paths of files, files will be uploaded and attached to release )
+
+For `create-pr`:
+- `release-branch` 
+- `original-branch`
+
+For `custom-commands` depends upon the user but they will be needing the distribution artifacts from the `./autorel/<run-sha>/dist/`.
+
+## Output
+Release will be done with all the artifacts and other distributions will be uploaded to their corresponding place.
+
+## $ autorel announce
+Will annonce to mailing-list other places like gitter. By default, there will be support for mailing-list and gitter only. Users can add there own custom commands as usual.
+
+## $ autorel show-pipeline
+Users will have flexibility to turn on/off some of the commands, this commands will show the series of steps that are executed in the release process.
+
+**TODO**
+$ autorel history 
+
+- How to keep/transmit states for different runs ? 
+
 
 
 
