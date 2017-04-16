@@ -105,7 +105,7 @@ This will create a release branch(local or remote depending upon user). User can
 The commit that is tagged and the tag created will be shown. Along with, whether it is pushed or not will be shown.
 
 
-## $ autorel release
+# $ autorel release
 
 This will do the final work. This command will have sub-commands providing the following functionalities:
 
@@ -133,23 +133,14 @@ For `custom-commands` depends upon the user but they will be needing the distrib
 ## Output
 Release will be done with all the artifacts and other distributions will be uploaded to their corresponding place.
 
-## $ autorel announce
+# $ autorel announce
 Will annonce to mailing-list other places like gitter. By default, there will be support for mailing-list and gitter only. Users can add there own custom commands as usual.
 
-## $ autorel show-pipeline
+# $ autorel show-pipeline
 Users will have flexibility to turn on/off some of the commands, this commands will show the series of steps that are executed in the release process.
 
 **TODO**
 $ autorel history 
 
 - How to keep/transmit states for different runs ? 
-
-
-
-
-
-
-
-
-
 
