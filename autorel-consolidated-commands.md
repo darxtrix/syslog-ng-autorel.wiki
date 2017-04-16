@@ -37,7 +37,8 @@ For the `register-template` command we will have the following commandline optio
 This will create a release branch(local or remote depending upon user). User can provide a `--push` to write the branch at remote.
 
 ## Commandline arguments
-- branch_name ( autorel will choose one automatically )
+- branch_name ( autorel will choose generate one automatically if not provided )
+- source branch ( branch from which release branch is to be created, in actual we will be releasing this branch only, if not specified it will use the current branch to be the release branch )
 - --push 
 
 
@@ -90,6 +91,17 @@ This will also be an user configured command. It has two purposes. 1) Build the 
 
 ## Output
 Build artifacts generated list will be output to the console and the location where they are copied will also be shown. Pass/Fail status code for the job.
+
+# $autorel tag-release `(local or remote)`
+This will create a release branch(local or remote depending upon user). User can provide a `--push` to write the branch at remote i.e to push the created tag or you can provide a `--force-push` in case a overwrite is required.
+
+## Commandline arguments
+- `branch-name` ( the release branch to be tagged, if not provided it will use the current branch )
+- `tag` ( the tag to be used to tag the commit on the provided branch, by default it will use **minor release** i.e `0.2.1` to `0.2.2`  )
+- `release` ( using the principles of **semantic release** it will create tag, values: **--minor**, **--major** etc.)
+- `push` (will push the last tag, in case of pipelining(when autorel is asked to execute in sequence) it will use the last created tag if any)
+- ``force-push` ( will force-push if required, by default it will have value `false`)
+
 
 
 
